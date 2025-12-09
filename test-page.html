@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页内容提取测试页面</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #333;
+    }
+    .header {
+      background: #667eea;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    .nav {
+      background: #f3f4f6;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    .nav a {
+      margin-right: 16px;
+      text-decoration: none;
+      color: #667eea;
+    }
+    .advertisement {
+      background: #fef3c7;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+    }
+    article {
+      background: white;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    article h1 {
+      color: #667eea;
+      margin-bottom: 16px;
+    }
+    article .post-date {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    article p {
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .product {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .product .product-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .product .product-price {
+      color: #10b981;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .product .product-desc {
+      color: #6b7280;
+      line-height: 1.6;
+    }
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .comments-section {
+      background: white;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .comments-section h3 {
+      margin-bottom: 16px;
+    }
+    .comment {
+      padding: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+    .comment .comment-author {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .comment .comment-date {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+    .comment .comment-content {
+      line-height: 1.6;
+    }
+    .rating {
+      color: #f59e0b;
+    }
+    .data-table {
+      background: white;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .data-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      text-align: left;
+    }
+    .data-table th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    .code-section {
+      background: white;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .code-section pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .footer {
+      background: #f3f4f6;
+      padding: 16px;
+      text-align: center;
+      color: #6b7280;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>网站导航栏（应该被过滤）</h1>
+  </div>
+
+  <div class="nav">
+    <a href="#">首页</a>
+    <a href="#">文章</a>
+    <a href="#">产品</a>
+    <a href="#">关于我们</a>
+  </div>
+
+  <div class="advertisement">
+    🎯 广告：限时优惠，全场5折起！点击查看详情...
+  </div>
+
+  <article>
+    <h1>前端开发最佳实践</h1>
+    <div class="post-date">发布于 2024年1月15日</div>
+    <p>前端开发是构建用户界面的艺术和科学。随着Web技术的不断发展，前端工程师需要掌握越来越多的技能和工具。</p>
+    <p>现代前端开发不仅仅是HTML、CSS和JavaScript，还包括各种框架、构建工具、性能优化、无障碍访问等多个方面。</p>
+    <p>Vue.js是一款流行的JavaScript框架，它采用组件化开发模式，让开发者可以高效地构建用户界面。结合Vite等现代构建工具，可以实现极速的开发体验。</p>
+    <p>良好的代码结构、合理的组件拆分、完善的类型系统，都是前端工程化的重要组成部分。</p>
+  </article>
+
+  <div class="product-list">
+    <div class="product">
+      <img src="https://picsum.photos/seed/vue1/300/200.jpg" alt="Vue.js 实战教程">
+      <div class="product-name">Vue.js 实战教程</div>
+      <div class="product-price">¥ 99.00</div>
+      <div class="product-desc">从入门到精通，全面掌握Vue 3开发技巧，包含Compostion API、Pinia、Vue Router等核心技术。</div>
+    </div>
+    <div class="product">
+      <img src="https://picsum.photos/seed/react1/300/200.jpg" alt="React 18 完全指南">
+      <div class="product-name">React 18 完全指南</div>
+      <div class="product-price">¥ 129.00</div>
+      <div class="product-desc">深入React核心概念，掌握Hooks、状态管理、服务端渲染等高级特性，构建企业级应用。</div>
+    </div>
+    <div class="product">
+      <img src="https://picsum.photos/seed/node1/300/200.jpg" alt="Node.js 后端开发">
+      <div class="product-name">Node.js 后端开发</div>
+      <div class="product-price">¥ 119.00</div>
+      <div class="product-desc">从零搭建Node.js服务器，掌握Express、MongoDB、Socket.io等技术，开发RESTful API。</div>
+    </div>
+  </div>
+
+  <div class="comments-section">
+    <h3>用户评论</h3>
+    <div class="comment">
+      <div class="comment-author">张三</div>
+      <div class="comment-date">2024-01-16</div>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <div class="comment-content">非常棒的教程，讲解很详细，跟着学习确实收获很大！</div>
+    </div>
+    <div class="comment">
+      <div class="comment-author">李四</div>
+      <div class="comment-date">2024-01-17</div>
+      <div class="rating">⭐⭐⭐⭐</div>
+      <div class="comment-content">内容很实用，例子也很丰富，希望能有更多进阶内容。</div>
+    </div>
+    <div class="comment">
+      <div class="comment-author">王五</div>
+      <div class="comment-date">2024-01-18</div>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <div class="comment-content">讲解清晰易懂，实战性强，推荐给前端初学者。</div>
+    </div>
+  </div>
+
+  <div class="data-table">
+    <h3>前端框架对比</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>框架</th>
+          <th>GitHub Stars</th>
+          <th>首次发布</th>
+          <th>特点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vue.js</td>
+          <td>200k+</td>
+          <td>2014</td>
+          <td>易学易用，渐进式框架</td>
+        </tr>
+        <tr>
+          <td>React</td>
+          <td>230k+</td>
+          <td>2013</td>
+          <td>虚拟DOM，单向数据流</td>
+        </tr>
+        <tr>
+          <td>Angular</td>
+          <td>87k+</td>
+          <td>2016</td>
+          <td>完整框架，TypeScript支持</td>
+        </tr>
+        <tr>
+          <td>Svelte</td>
+          <td>75k+</td>
+          <td>2016</td>
+          <td>无虚拟DOM，编译时优化</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="gallery">
+    <img src="https://picsum.photos/seed/gallery1/200/150.jpg" alt="风景图片1">
+    <img src="https://picsum.photos/seed/gallery2/200/150.jpg" alt="风景图片2">
+    <img src="https://picsum.photos/seed/gallery3/200/150.jpg" alt="风景图片3">
+    <img src="https://picsum.photos/seed/gallery4/200/150.jpg" alt="风景图片4">
+  </div>
+
+  <div class="code-section">
+    <h3>Vue 3 组件示例</h3>
+    <pre><code>&lt;template&gt;
+  &lt;div class="hello"&gt;
+    &lt;h1&gt;{{ msg }}&lt;/h1&gt;
+    &lt;p&gt;
+      Welcome to your Vue.js app.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { ref } from 'vue'
+const msg = ref('Hello Vue 3')
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.hello {
+  padding: 40px;
+  text-align: center;
+}
+&lt;/style&gt;</code></pre>
+  </div>
+
+  <div class="code-section">
+    <h3>JavaScript 工具函数</h3>
+    <pre><code>// 防抖函数
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
+// 节流函数
+function throttle(func, limit) {
+  let inThrottle;
+  return function() {
+    const args = arguments;
+    const context = this;
+    if (!inThrottle) {
+      func.apply(context, args);
+      inThrottle = true;
+      setTimeout(() => inThrottle = false, limit);
+    }
+  }
+}</code></pre>
+  </div>
+
+  <div class="footer">
+    © 2024 网页内容提取测试页面 - 版权所有
+  </div>
+</body>
+</html>
