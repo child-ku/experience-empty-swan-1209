@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页内容提取测试页面</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .header { background: #2c3e50; color: white; padding: 20px; margin-bottom: 20px; }
+    .nav { background: #34495e; padding: 10px; margin-bottom: 20px; }
+    .nav a { color: white; margin-right: 20px; text-decoration: none; }
+    .ad { background: #e74c3c; color: white; padding: 15px; margin-bottom: 20px; text-align: center; }
+    .article { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .product { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: inline-block; width: 30%; margin-right: 1%; vertical-align: top; }
+    .comment { background: #ecf0f1; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; background: white; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background: #3498db; color: white; }
+    pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; overflow-x: auto; }
+    code { font-family: 'Courier New', monospace; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>网站导航栏（广告和导航）</h1>
+  </div>
+
+  <div class="nav">
+    <a href="#">首页</a>
+    <a href="#">新闻</a>
+    <a href="#">产品</a>
+    <a href="#">关于我们</a>
+  </div>
+
+  <div class="ad">
+    <h3>【广告】本网站由云服务器提供支持，高性能低价格！</h3>
+  </div>
+
+  <!-- 文章内容 -->
+  <article class="article">
+    <h1>人工智能的未来发展趋势</h1>
+    <p class="byline">作者: 张三 发布时间: 2024年1月1日</p>
+    <p class="excerpt">人工智能正在改变我们生活的方方面面，从自动驾驶到医疗诊断，AI技术正在快速发展。</p>
+    
+    <p>人工智能（Artificial Intelligence），英文缩写为AI。它是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新的技术科学。</p>
+    
+    <p>人工智能是计算机科学的一个分支，它企图了解智能的实质，并生产出一种新的能以人类智能相似的方式做出反应的智能机器，该领域的研究包括机器人、语言识别、图像识别、自然语言处理和专家系统等。</p>
+    
+    <h2>AI的主要应用领域</h2>
+    <ul>
+      <li>计算机视觉：图像识别、人脸识别、自动驾驶</li>
+      <li>自然语言处理：语音识别、机器翻译、智能客服</li>
+      <li>机器学习：数据分析、预测建模、个性化推荐</li>
+      <li>机器人技术：工业机器人、服务机器人、智能家居</li>
+    </ul>
+  </article>
+
+  <article class="article">
+    <h1>前端开发最佳实践</h1>
+    <p class="byline">作者: 李四 发布时间: 2024年1月2日</p>
+    
+    <p>现代前端开发已经从简单的HTML/CSS发展成为复杂的工程化体系。前端工程师需要掌握多种技术栈，包括Vue、React、Angular等主流框架。</p>
+    
+    <p>性能优化是前端开发的重要环节，包括代码分割、懒加载、图片优化等技术手段。良好的性能可以显著提升用户体验和搜索引擎排名。</p>
+  </article>
+
+  <!-- 产品展示 -->
+  <h2>热门产品</h2>
+  
+  <div class="product">
+    <h3 class="product-name">智能手机 Pro Max</h3>
+    <img src="https://picsum.photos/seed/product1/300/200.jpg" alt="智能手机" class="product-image">
+    <p class="price">¥ 6999</p>
+    <p class="description">最新旗舰处理器，超清摄像头，长续航设计</p>
+  </div>
+
+  <div class="product">
+    <h3 class="product-name">无线蓝牙耳机</h3>
+    <img src="https://picsum.photos/seed/product2/300/200.jpg" alt="蓝牙耳机" class="product-image">
+    <p class="price">¥ 899</p>
+    <p class="description">主动降噪，Hi-Fi音质，24小时续航</p>
+  </div>
+
+  <div class="product">
+    <h3 class="product-name">智能手表</h3>
+    <img src="https://picsum.photos/seed/product3/300/200.jpg" alt="智能手表" class="product-image">
+    <p class="price">¥ 2199</p>
+    <p class="description">健康监测，运动追踪，蓝牙通话</p>
+  </div>
+
+  <!-- 用户评论 -->
+  <h2>用户评论</h2>
+  
+  <div class="comment">
+    <div class="comment-author">用户A</div>
+    <div class="comment-date">2024-01-05</div>
+    <div class="star-rating">⭐⭐⭐⭐⭐</div>
+    <div class="comment-content">产品质量非常好，使用体验很棒，强烈推荐！</div>
+  </div>
+
+  <div class="comment">
+    <div class="comment-author">用户B</div>
+    <div class="comment-date">2024-01-04</div>
+    <div class="star-rating">⭐⭐⭐⭐</div>
+    <div class="comment-content">物流很快，包装精美，功能符合预期。</div>
+  </div>
+
+  <div class="comment">
+    <div class="comment-author">用户C</div>
+    <div class="comment-date">2024-01-03</div>
+    <div class="star-rating">⭐⭐⭐⭐☆</div>
+    <div class="comment-content">性价比很高，客服态度很好，解答了所有疑问。</div>
+  </div>
+
+  <!-- 表格数据 -->
+  <h2>年度销售数据</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>季度</th>
+        <th>销售额</th>
+        <th>同比增长</th>
+        <th>利润率</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>第一季度</td>
+        <td>¥ 120万</td>
+        <td>12.5%</td>
+        <td>23.8%</td>
+      </tr>
+      <tr>
+        <td>第二季度</td>
+        <td>¥ 150万</td>
+        <td>18.3%</td>
+        <td>25.1%</td>
+      </tr>
+      <tr>
+        <td>第三季度</td>
+        <td>¥ 135万</td>
+        <td>9.7%</td>
+        <td>22.4%</td>
+      </tr>
+      <tr>
+        <td>第四季度</td>
+        <td>¥ 180万</td>
+        <td>25.0%</td>
+        <td>28.6%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 编程语言对比表格 -->
+  <h2>编程语言流行度排名</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>排名</th>
+        <th>语言</th>
+        <th>流行度</th>
+        <th>主要应用领域</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Python</td>
+        <td>100.0%</td>
+        <td>AI、数据分析、后端开发</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Java</td>
+        <td>95.3%</td>
+        <td>企业级应用、Android开发</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>JavaScript</td>
+        <td>92.8%</td>
+        <td>前端开发、全栈开发</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>C#</td>
+        <td>87.2%</td>
+        <td>.NET开发、游戏开发</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 代码片段 -->
+  <h2>代码示例</h2>
+  
+  <h3>Python快速排序算法</h3>
+  <pre><code class="language-python">def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quicksort(left) + middle + quicksort(right)
+
+print(quicksort([3,6,8,10,1,2,1]))</code></pre>
+
+  <h3>JavaScript异步请求示例</h3>
+  <pre><code class="language-javascript">async function fetchData(url) {
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log('数据获取成功:', data);
+        return data;
+    } catch (error) {
+        console.error('请求失败:', error);
+    }
+}
+
+fetchData('https://api.example.com/data');</code></pre>
+
+  <h3>Vue组件示例</h3>
+  <pre><code class="language-vue"><template>
+  <div class="hello">
+    <h1>{{ msg }}</h1>
+    <button @click="count++">计数: {{ count }}</button>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'HelloWorld',
+  data() {
+    return {
+      msg: 'Welcome to Vue!',
+      count: 0
+    }
+  }
+}
+</script></code></pre>
+
+  <!-- 更多图片 -->
+  <h2>相册展示</h2>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <img src="https://picsum.photos/seed/photo1/400/300.jpg" alt="风景照片1" style="width: 200px; height: 150px; object-fit: cover;">
+    <img src="https://picsum.photos/seed/photo2/400/300.jpg" alt="风景照片2" style="width: 200px; height: 150px; object-fit: cover;">
+    <img src="https://picsum.photos/seed/photo3/400/300.jpg" alt="风景照片3" style="width: 200px; height: 150px; object-fit: cover;">
+    <img src="https://picsum.photos/seed/photo4/400/300.jpg" alt="风景照片4" style="width: 200px; height: 150px; object-fit: cover;">
+  </div>
+
+  <div class="ad">
+    <h3>【广告】加入会员，享受更多专属权益！</h3>
+  </div>
+</body>
+</html>
